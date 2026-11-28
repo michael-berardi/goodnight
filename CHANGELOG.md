@@ -2,6 +2,19 @@
 
 Changes are recorded in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.5.4] - 2026-11-28
+
+### Fixed
+
+- On Windows, the uninstaller's request to quit Good Night no longer crashes when Good Night is not
+  running. The quit request now ends at once instead of hitting an error on its way out.
+- On Windows, opening the main window from the tray flyout ("Open Good Night", "Review Update")
+  now runs off the interface thread. Building a window from the interface thread can freeze
+  WebView2, the same symptom 0.5.3 fixed for setting clicks.
+- The 0.5.3 notes said the regression test "runs the real engine through the shape that hung
+  Windows". It runs the real engine through the fixed shape and checks that the shell source keeps
+  it. The release job's Windows check covers the real click.
+
 ## [0.5.3] - 2026-11-28
 
 ### Fixed

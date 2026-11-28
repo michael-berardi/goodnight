@@ -265,10 +265,6 @@ fn warmth_curve() -> Curve {
     Curve { n: N, kelvin, tint }
 }
 
-// The setting commands are async so Tauri runs them off the UI thread: they wait for the engine,
-// and the engine's answer needs the UI thread (see `publish`). A sync command runs on the UI
-// thread on Windows, where that wait hung Good Night (J-4889).
-
 // The setting commands run on the UI thread (a sync command does) and only queue their action:
 // queueing keeps the order the clicks arrived in, and never waiting keeps the UI thread free for
 // the tray update the engine posts back. The UI takes its new state from the `state` event.
@@ -480,8 +476,10 @@ async fn install_update(app: AppHandle) -> Result<(), String> {
     app.restart();
 }
 
+/// Async so it runs off the UI thread: building a web view window from a sync command deadlocks
+/// WebView2 on Windows (Tauri's documented known issue for `WebviewWindowBuilder::new`).
 #[tauri::command]
-fn open_main(app: AppHandle) {
+async fn open_main(app: AppHandle) {
     show_main(&app);
 }
 
@@ -696,9 +694,10 @@ fn main() {
         .setup(move |app| {
             // Started only to ask the running app to stop (the uninstaller does this). Nothing was
             // applied yet, so there is no screen to restore.
+            // Exit here, before anything is managed: the run loop's exit handler would otherwise
+            // look for state that was never created.
             if std::env::args_os().any(|a| a == "--quit") {
-                app.handle().exit(0);
-                return Ok(());
+                std::process::exit(0);
             }
             let dir = app.path().app_config_dir()?;
             let path = dir.join("settings.json");
@@ -770,6 +769,9 @@ fn main() {
                 .on_menu_event(|app, e| match e.id().as_ref() {
                     "open" => show_main(app),
                     "toggle" => {
+                        // Reads the engine's current state and queues the opposite. Each toggle
+                        // needs the tray menu opened again, far slower than the engine handles
+                        // one action, so two toggles cannot both read the same state in practice.
                         let on = app.state::<State>().core_state().enabled;
                         app.state::<State>().send(Action::SetEnabled { on: !on });
                     }
@@ -800,7 +802,10 @@ fn main() {
         // Closing every window keeps Good Night running in the tray.
         RunEvent::ExitRequested { code: None, api, .. } => api.prevent_exit(),
         RunEvent::Exit => {
-            let _ = app.state::<State>().tx.lock().unwrap().send(Msg::Quit);
+            // try_state: an exit that comes before setup managed the state must not panic.
+            if let Some(st) = app.try_state::<State>() {
+                let _ = st.tx.lock().unwrap().send(Msg::Quit);
+            }
             gamma::restore();
         }
         _ => {}

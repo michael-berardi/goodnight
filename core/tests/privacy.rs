@@ -224,20 +224,20 @@ fn docs_and_changelog_describe_the_v1_contract() {
     assert!(readme.contains("on by default"));
     let changelog = read("CHANGELOG.md");
     let first = changelog.find("\n## [").expect("a release section");
-    assert!(changelog[first..].starts_with("\n## [0.5.3] - 2026-11-28\n"), "one new entry, at the top");
+    assert!(changelog[first..].starts_with("\n## [0.5.4] - 2026-11-28\n"), "one new entry, at the top");
     let second = changelog[first + 1..].find("\n## [").map(|k| first + 1 + k).expect("earlier releases");
     assert!(
-        changelog[second..].starts_with("\n## [0.5.2] - 2026-11-27\n"),
+        changelog[second..].starts_with("\n## [0.5.3] - 2026-11-28\n"),
         "releases stay in order, newest first"
     );
-    assert_eq!(changelog.matches("## [0.5.3]").count(), 1);
+    assert_eq!(changelog.matches("## [0.5.4]").count(), 1);
 }
 
 #[test]
 fn download_links_name_the_release_being_published() {
     let readme = read("README.md");
-    assert!(readme.contains("releases/latest/download/GoodNight-0.5.3-mac.dmg"));
-    assert!(readme.contains("releases/latest/download/GoodNight-0.5.3-windows-x64-setup.exe"));
+    assert!(readme.contains("releases/latest/download/GoodNight-0.5.4-mac.dmg"));
+    assert!(readme.contains("releases/latest/download/GoodNight-0.5.4-windows-x64-setup.exe"));
     for stale in ["GoodNight-0.5.0-", "GoodNight-0.2.0-", "releases/download/v0.", "unpublished", "not downloadable"] {
         assert!(!readme.contains(stale), "README must not carry {stale}");
     }
@@ -263,19 +263,19 @@ fn updater_feeds_use_the_published_latest_release_urls() {
 #[test]
 fn branch_version_is_bumped_in_every_manifest() {
     for (path, needle) in [
-        ("core/Cargo.toml", "\nversion = \"0.5.3\"\n"),
-        ("core/Cargo.lock", "name = \"goodnight-core\"\nversion = \"0.5.3\"\n"),
-        ("windows/src-tauri/Cargo.toml", "\nversion = \"0.5.3\"\n"),
-        ("windows/src-tauri/Cargo.lock", "name = \"goodnight\"\nversion = \"0.5.3\"\n"),
-        ("windows/src-tauri/Cargo.lock", "name = \"goodnight-core\"\nversion = \"0.5.3\"\n"),
-        ("windows/src-tauri/tauri.conf.json", "\"version\": \"0.5.3\""),
-        ("macos/Resources/Info.plist", "<key>CFBundleShortVersionString</key>\n\t<string>0.5.3</string>"),
+        ("core/Cargo.toml", "\nversion = \"0.5.4\"\n"),
+        ("core/Cargo.lock", "name = \"goodnight-core\"\nversion = \"0.5.4\"\n"),
+        ("windows/src-tauri/Cargo.toml", "\nversion = \"0.5.4\"\n"),
+        ("windows/src-tauri/Cargo.lock", "name = \"goodnight\"\nversion = \"0.5.4\"\n"),
+        ("windows/src-tauri/Cargo.lock", "name = \"goodnight-core\"\nversion = \"0.5.4\"\n"),
+        ("windows/src-tauri/tauri.conf.json", "\"version\": \"0.5.4\""),
+        ("macos/Resources/Info.plist", "<key>CFBundleShortVersionString</key>\n\t<string>0.5.4</string>"),
     ] {
-        assert!(read(path).contains(needle), "{path} must carry 0.5.3");
+        assert!(read(path).contains(needle), "{path} must carry 0.5.4");
     }
     let plist = read("macos/Resources/Info.plist");
     assert!(
-        plist.contains("<key>CFBundleVersion</key>\n\t<string>8</string>"),
+        plist.contains("<key>CFBundleVersion</key>\n\t<string>9</string>"),
         "the macOS build number must stay above published v0.5.0 (build 5)"
     );
 }

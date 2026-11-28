@@ -244,3 +244,48 @@ fn windows_publish_posts_the_tray_tooltip_instead_of_waiting_for_it() {
         }
     }
 }
+
+/// Window creation from a sync command deadlocks WebView2 on Windows (Tauri's documented known
+/// issue for `WebviewWindowBuilder::new`), so every command that can build a window is async.
+#[test]
+fn commands_that_build_a_window_are_async() {
+    let main = read("windows/src-tauri/src/main.rs");
+    let mut rest = main.as_str();
+    let mut checked = 0;
+    while let Some(at) = rest.find("#[tauri::command]") {
+        rest = &rest[at + "#[tauri::command]".len()..];
+        let end = rest.find("#[tauri::command]").unwrap_or(rest.len());
+        let whole = &rest[..end];
+        let block = &whole[..whole.find("\n}\n").map(|i| i + 1).unwrap_or(whole.len())];
+        if block.contains("show_main(") || block.contains("toggle_flyout(") || block.contains("WebviewWindowBuilder") {
+            checked += 1;
+            assert!(
+                block.trim_start().starts_with("async fn") || block.contains("\nasync fn "),
+                "a command that builds a window must be async: {}",
+                block.lines().find(|l| l.contains("fn ")).unwrap_or("?")
+            );
+        }
+    }
+    assert!(checked >= 1, "open_main builds the main window and is checked");
+}
+
+/// The uninstaller starts `goodnight.exe --quit`. With no instance running, that process must end
+/// before anything is managed, and the exit handler must not assume managed state.
+#[test]
+fn a_quit_request_with_no_running_instance_exits_cleanly() {
+    let main = read("windows/src-tauri/src/main.rs");
+    let setup = &main[main.find(".setup(move |app| {").expect("the setup hook")..];
+    let quit = setup.find("\"--quit\"").expect("setup handles --quit");
+    let manage = setup.find("app.manage(").expect("setup manages the state");
+    assert!(quit < manage, "--quit is handled before the state is managed");
+    assert!(
+        setup[quit..manage].contains("std::process::exit(0)"),
+        "--quit ends the process at once, so no exit handler runs"
+    );
+    let exit = &main[main.find("RunEvent::Exit =>").expect("the exit handler")..];
+    let exit = &exit[..exit.find("_ =>").unwrap_or(exit.len())];
+    assert!(
+        exit.contains("try_state::<State>()") && !exit.contains("app.state::<State>()"),
+        "the exit handler must not panic when the state was never managed"
+    );
+}
