@@ -11,6 +11,9 @@ Changes are recorded in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 - On Windows, opening the main window from the tray flyout ("Open Good Night", "Review Update")
   now runs off the interface thread. Building a window from the interface thread can freeze
   WebView2, the same symptom 0.5.3 fixed for setting clicks.
+- On Windows, a left click on the tray icon opens the tray flyout again. The flyout window was
+  built inside the tray click handler, where WebView2 never finished creating it, so the click did
+  nothing. It is now built off the interface thread.
 - The 0.5.3 notes said the regression test "runs the real engine through the shape that hung
   Windows". It runs the real engine through the fixed shape and checks that the shell source keeps
   it. The release job's Windows check covers the real click.

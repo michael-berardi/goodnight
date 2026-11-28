@@ -267,6 +267,12 @@ fn commands_that_build_a_window_are_async() {
         }
     }
     assert!(checked >= 1, "open_main builds the main window and is checked");
+    // The tray click handler runs on the UI thread too: the flyout is built from a spawned task.
+    let tray = &main[main.find(".on_tray_icon_event(").expect("the tray click handler")..];
+    let tray = &tray[..tray.find(".build(app)").expect("the tray builder ends")];
+    let spawn = tray.find("async_runtime::spawn").expect("the tray click spawns the flyout off the UI thread");
+    let flyout = tray.find("toggle_flyout(").expect("the tray click opens the flyout");
+    assert!(spawn < flyout, "toggle_flyout runs inside the spawned task, not in the click handler");
 }
 
 /// The uninstaller starts `goodnight.exe --quit`. With no instance running, that process must end

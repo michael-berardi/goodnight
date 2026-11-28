@@ -780,7 +780,10 @@ fn main() {
                 })
                 .on_tray_icon_event(|tray, e| {
                     if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, position, .. } = e {
-                        toggle_flyout(tray.app_handle(), position);
+                        // Off the UI thread: building a web view window inside a tray event
+                        // handler is the same WebView2 hazard as a sync command.
+                        let app = tray.app_handle().clone();
+                        tauri::async_runtime::spawn(async move { toggle_flyout(&app, position) });
                     }
                 })
                 .build(app)?;
