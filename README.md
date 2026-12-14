@@ -10,8 +10,17 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/michael-berardi/goodnight/releases/latest"><img src="https://img.shields.io/github/v/release/michael-berardi/goodnight?style=flat-square&label=release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/platform-macOS%20%C2%B7%20Windows-555?style=flat-square" alt="macOS and Windows">
+  <img src="https://img.shields.io/badge/built_with-Rust_%2B_Carapace-dea584?style=flat-square&logo=rust&logoColor=white" alt="Rust + Carapace">
+</p>
+
+<p align="center">
   <a href="https://github.com/michael-berardi/goodnight/releases/latest">Download</a> ·
+  <a href="#controls">Controls</a> ·
   <a href="#how-it-works">How it works</a> ·
+  <a href="#privacy">Privacy</a> ·
   <a href="#build-from-source">Build from source</a>
 </p>
 
@@ -59,6 +68,8 @@ The curve uses a blackbody white-point approximation, keeps a small blue compone
 Presets and schedule changes fade over one second; sliders respond immediately. Display and driver support determine whether gamma changes work. Windows reports rejected changes in the window.
 
 The Windows installer sets `GdiIcmGammaRange` to 256 under `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ICM`. Normal quit restores captured display curves; forced termination is not guaranteed to restore them.
+
+If Good Night earns a permanent spot in your menu bar, starring the repo helps other night owls find it. Rough edges → [open an issue](https://github.com/michael-berardi/goodnight/issues).
 
 ## Updates
 
@@ -114,4 +125,6 @@ MIT. See [LICENSE](LICENSE).
 
 ---
 
-Part of [Pareto Cybernetics](https://paretocybernetics.com/projects/goodnight/): free, private, open-source tools for working with AI agents.
+**Works well with** [Carapace](https://github.com/michael-berardi/carapace) (shared Rust core powering Good Night) · [UltraLink](https://github.com/michael-berardi/ultralink) (Mac menu bar Starlink monitor) · [Skribi](https://github.com/michael-berardi/skribi) (calm Markdown reader) · [All projects →](https://github.com/michael-berardi)
+
+Part of [Pareto Cybernetics](https://paretocybernetics.com/projects/goodnight/): free, private, open-source software.
