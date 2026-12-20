@@ -1,21 +1,20 @@
 <p align="center">
-
-> **Built with [Clack v0.3.0](https://github.com/michael-berardi/clack) + [Bezel v0.3.0](https://github.com/michael-berardi/bezel)** — native capability-scoped macOS app with zero Electron/Tauri bloat.
   <img src="docs/icon.png" width="128" height="128" alt="Good Night icon">
 </p>
 
 <h1 align="center">Good Night</h1>
 
 <p align="center">
-  Warm your screen after sunset and dim it all the way to black.<br>
-  A tiny, free app for macOS and Windows.
+  Warm your screen after sunset and dim it for the night.<br>
+  A tiny, free app for macOS.
 </p>
 
 <p align="center">
   <a href="https://github.com/michael-berardi/goodnight/releases/latest"><img src="https://img.shields.io/github/v/release/michael-berardi/goodnight?style=flat-square&label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/platform-macOS%20%C2%B7%20Windows-555?style=flat-square" alt="macOS and Windows">
-  <img src="https://img.shields.io/badge/built_with-Rust_%2B_Carapace-dea584?style=flat-square&logo=rust&logoColor=white" alt="Rust + Carapace">
+  <img src="https://img.shields.io/badge/platform-macOS%2013%2B-555?style=flat-square" alt="macOS 13 or later">
+  <a href="https://github.com/michael-berardi/clack"><img src="https://img.shields.io/badge/built%20with-Clack%200.4.0-111111?style=flat-square" alt="Clack 0.4.0"></a>
+  <a href="https://github.com/michael-berardi/bezel"><img src="https://img.shields.io/badge/built%20with-Bezel%200.4.0-111111?style=flat-square" alt="Bezel 0.4.0"></a>
 </p>
 
 <p align="center">
@@ -23,103 +22,78 @@
   <a href="#controls">Controls</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#privacy">Privacy</a> ·
-  <a href="#build-from-source">Build from source</a>
+  <a href="#build-from-source">Build from source</a> ·
+  <a href="#why-clack-and-bezel">Why Clack and Bezel</a>
 </p>
 
 ## Install
 
-- **macOS 13 or later, Apple silicon and Intel:** [Download the DMG](https://github.com/michael-berardi/goodnight/releases/latest/download/GoodNight-0.5.4-mac.dmg), open it, and drag Good Night to Applications.
-- **Windows 10 and 11, x64 (preview):** [Download the installer](https://github.com/michael-berardi/goodnight/releases/latest/download/GoodNight-0.5.4-windows-x64-setup.exe) and run it. It requires administrator rights to enable the full colour range. The installer is not code-signed; only continue past SmartScreen if you trust the download.
+**macOS 13 or later, Apple silicon:** download `Good-Night-<version>-macos-arm64.dmg` from the [latest release](https://github.com/michael-berardi/goodnight/releases/latest), open it, and drag Good Night to Applications.
 
-Release checksums are in `SHA256SUMS` on [Releases](https://github.com/michael-berardi/goodnight/releases/latest). Open Good Night, choose **Candle**, then adjust brightness. Turn on **Follow the Sun** to schedule warmth automatically.
+The release also carries `SHA256SUMS`; check the download with `shasum -a 256 -c SHA256SUMS`. The app is Developer ID signed but not notarized, so macOS asks you to approve the first launch under **System Settings › Privacy & Security**.
 
-<p align="center">
-  <img src="docs/mac-window.png" width="340" alt="Good Night window at Midnight">
-  &nbsp;
-  <img src="docs/mac-menu.png" width="300" alt="Good Night in the menu bar">
-</p>
-
-<p align="center">
-  <img src="docs/windows-window.png" width="300" alt="Good Night on Windows">
-  &nbsp;
-  <img src="docs/windows-flyout.png" width="260" alt="Good Night tray flyout on Windows">
-</p>
+Open Good Night, choose **Candle**, then adjust brightness. Turn on **Follow the Sun** to schedule warmth automatically.
 
 ## Controls
 
-- Warmth ranges from 6,500K to 1,200K, with six presets: Day, Golden, Sunset, Candle, Night and Midnight.
-- Brightness dims supported displays in software, including external monitors, down to black. Relaunching starts at no less than 30% brightness.
-- Follow the Sun warms over an hour around sunset and cools over 45 minutes around sunrise. Times use your time zone's reference city, not your location. Unknown zones use an estimate from the UTC offset; polar day and night use 07:00 and 19:00.
-- On macOS, Settings control visibility in the menu bar and Dock. On Windows, closing the window leaves the app in the tray.
-
-| Action | macOS | Windows |
-|---|---|---|
-| Warmer / cooler (global) | ⌃⌥⌘ → / ← | Ctrl Alt Shift → / ← |
-| Brighter / dimmer (global) | ⌃⌥⌘ ↑ / ↓ | Ctrl Alt Shift ↑ / ↓ |
-| Presets | ⌘1 – ⌘6 (app focused) | Tray flyout |
-| Turn on or off | ⇧⌘T (app focused) | Tray menu |
-
-If you dim to black, use the global brighter shortcut. Another app can prevent a shortcut from registering, so check it before dimming fully.
+- **Warmth** ranges from 6,500 K to 1,900 K, with six presets: Day, Golden, Sunset, Candle, Night and Midnight. With the app focused, ⌘1 to ⌘6 select them.
+- **Brightness** dims the displays in software, down to 20%.
+- **Follow the Sun** blends between a day setting and a night setting. It warms over an hour around sunset and cools over 45 minutes around sunrise. Solar times come from your time zone's reference city, never from your location; unknown zones use an estimate from the UTC offset. You can also set your own sunrise and sunset times.
+- A timeline previews the warmth for any time of day before you commit to it.
+- Opening the app changes nothing. Press **Apply**, or change any setting, and every display follows your settings and the schedule from then on. **Reset** hands the displays back to ColorSync until you apply or edit a setting again.
 
 ## How it works
 
-Good Night changes display colour lookup tables rather than drawing an overlay. The shared Rust engine in `core/` calculates the warmth curve, schedule and settings; SwiftUI and Tauri provide the platform interfaces.
+Good Night changes the displays' colour lookup tables rather than drawing an overlay. A small C plugin, `bezel/native_gamma.c`, writes the tables through CoreGraphics and restores the ColorSync profile on Reset. The window is one HTML page, `bezel/web/index.html`, shown in a native macOS WebView by [Bezel](https://github.com/michael-berardi/bezel).
 
-The curve uses a blackbody white-point approximation, keeps a small blue component, and reduces highlights more than shadows at deep-night settings. It transforms the captured display calibration curve. On Windows, unreadable curves or curves that already look tinted are replaced with a linear curve.
+The curve uses a blackbody white-point approximation normalized to daylight, so 6,500 K leaves the display unchanged. Whether a table change is honoured depends on the display and its driver.
 
-Presets and schedule changes fade over one second; sliders respond immediately. Display and driver support determine whether gamma changes work. Windows reports rejected changes in the window.
+Releases through 0.5.4 were separate macOS and Windows apps over a shared engine. From 0.6 Good Night is this single Bezel app for macOS: the Windows preview, the menu bar item, the global shortcuts and the in-app updater are not part of it.
 
-The Windows installer sets `GdiIcmGammaRange` to 256 under `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ICM`. Normal quit restores captured display curves; forced termination is not guaranteed to restore them.
-
-If Good Night earns a permanent spot in your menu bar, starring the repo helps other night owls find it. Rough edges → [open an issue](https://github.com/michael-berardi/goodnight/issues).
-
-## Updates
-
-Background checks are on by default: Good Night checks for a newer stable release once a day, anonymously, and offers it with its release notes: **Install Update**, **Remind Me Later** or **Skip This Version**. Installing automatically is an opt-in, off by default. Turn checks off in **Settings › Updates**, which has both switches and **Check Now**, or with `GOODNIGHT_NO_UPDATE_CHECK=1`. Details: [docs/updates.md](docs/updates.md).
+If Good Night earns a permanent spot on your Mac, starring the repo helps other night owls find it. Rough edges → [open an issue](https://github.com/michael-berardi/goodnight/issues).
 
 ## Privacy
 
-- No account, no telemetry, no usage data.
-- One anonymous request a day to the signed release feed, with no identifier or version.
-- Settings and update state stay on this device; stale temporary files and update records are swept at launch.
+- No account, no telemetry, no usage data, and no network requests at all.
+- The app is granted three capabilities, all for the display tables: read their status, apply, and reset. It has no file, clipboard or network access.
+- Settings are kept in the app's local web storage on this device.
+- New versions come from the [Releases](https://github.com/michael-berardi/goodnight/releases) page; the app does not check for them.
 - Details: [PRIVACY.md](PRIVACY.md).
 
 ## Build from source
 
-Run the shared engine tests from the repository root with Rust installed:
+Needs [Clack 0.4.0](https://github.com/michael-berardi/clack), [Bezel 0.4.0](https://github.com/michael-berardi/bezel) and the Xcode Command Line Tools. Installing Bezel with `make install` puts its SDK in place; otherwise set `BEZEL_HOME` to a Bezel checkout.
 
 ```sh
-cargo test --manifest-path core/Cargo.toml -j4
+clack test core                              # the engine's 13 unit tests
+bezel build --release -o GoodNight bezel     # the app, as one executable
+./GoodNight
 ```
 
-The tests include parity against the original Swift engine in eight time zones. No app launch or display changes are needed.
-
-**macOS:** install Xcode 26 or later and Rust, including the `aarch64-apple-darwin` and `x86_64-apple-darwin` targets. Generate the engine framework before building Swift:
+To look at the app without touching a display, use Bezel's built-in mirror. It runs a hidden copy in which every side effect is denied, including the three display commands:
 
 ```sh
-cargo install --git https://github.com/michael-berardi/carapace --tag v0.1.0 cargo-carapace
-cd macos
-CARGO_BUILD_JOBS=4 scripts/build-core.sh
-swift build -j 4
+bezel mirror bezel --json --screenshot /tmp/goodnight.png
+./GoodNight --mirror --json --eval 'return document.title'
 ```
 
-`macos/scripts/build.sh` packages a universal app in `macos/dist` and signs it with a Developer ID when available (otherwise ad-hoc). It is separate from the development build above. `macos/scripts/release.sh` additionally requires `NOTARY_PROFILE` and produces a notarized DMG and update feed.
-
-**Windows:** install Rust, the [Tauri prerequisites and CLI](https://v2.tauri.app/), then run:
-
-```sh
-cd windows/src-tauri
-cargo tauri build
-```
-
-Cross-building also requires `cargo-xwin` and NSIS: use `cargo tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc`. `windows/scripts/release.sh` requires `TAURI_SIGNING_PRIVATE_KEY` and produces the installer and update feed in `windows/dist`.
+The report ends with `"denied_count":1,"effect_denied":true`: the page asked for the display status and the mirror refused.
 
 ## Layout
 
-- `core/`: shared Rust engine and regression tests; the curve lives in `core/src/warmth.rs`.
-- `macos/`: SwiftUI shell, display integration and packaging scripts. `GoodNightEngine.swift` is generated by `scripts/build-core.sh`; do not edit it by hand.
-- `windows/`: Tauri shell, static web UI, display integration and installer scripts.
-- `docs/`: icon, vector mark and screenshots.
+- `bezel/`: the app. `bezel.toml` declares the window and the three capabilities, `web/index.html` is the interface and schedule, `native_gamma.c` writes the display tables, and `tests/bezel_smoke.sh` is the end-to-end check.
+- `core/`: the warmth curve, sunrise and sunset schedule, and settings rules as a Clack library (`core/src/lib.cl`), with its tests.
+- `docs/`: icon and vector mark.
+
+## Why Clack and Bezel
+
+Good Night is a window with two sliders and a schedule, so it should cost about that much. [Bezel](https://github.com/michael-berardi/bezel) builds desktop apps on the system WebView with [Clack](https://github.com/michael-berardi/clack), a small systems language that compiles straight to a native binary. Measured with Clack 0.4.0 and Bezel 0.4.0 on an Apple silicon Mac (single runs, so treat them as indicative):
+
+- **One small executable.** The release build is 317 KiB with the page embedded, and the download is a 1.6 MB disk image. There is no bundled browser engine.
+- **Fast builds.** `bezel build --release` takes about 1.6 s, and the build leaves no `target/` directory in the checkout.
+- **Capabilities are declared, not assumed.** `bezel.toml` grants three display commands and nothing else; anything not listed is refused.
+- **A safe twin for testing.** `bezel mirror` and `--mirror` let you, or an agent, render and screenshot the real app while it is unable to change a display.
+- **Contracts beside the code.** The engine in `core/` states its ranges on the functions that compute them. `clack verify core` reports `15 proved, 29 runtime checked, 15 unproved`: what the compiler cannot prove keeps its runtime check.
 
 ## License
 
@@ -127,6 +101,6 @@ MIT. See [LICENSE](LICENSE).
 
 ---
 
-**Works well with** [Carapace](https://github.com/michael-berardi/carapace) (shared Rust core powering Good Night) · [UltraLink](https://github.com/michael-berardi/ultralink) (Mac menu bar Starlink monitor) · [Skribi](https://github.com/michael-berardi/skribi) (calm Markdown reader) · [All projects →](https://github.com/michael-berardi)
+**Works well with** [Bezel](https://github.com/michael-berardi/bezel) (the desktop framework behind Good Night) · [UltraLink](https://github.com/michael-berardi/ultralink) (Mac menu bar Starlink monitor) · [Skribi](https://github.com/michael-berardi/skribi) (calm Markdown reader) · [All projects →](https://github.com/michael-berardi)
 
 Part of [Pareto Cybernetics](https://paretocybernetics.com/projects/goodnight/): free, private, open-source software.
