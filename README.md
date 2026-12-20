@@ -1,4 +1,6 @@
 <p align="center">
+
+> **Built with [Clack v0.3.0](https://github.com/michael-berardi/clack) + [Bezel v0.3.0](https://github.com/michael-berardi/bezel)** — native capability-scoped macOS app with zero Electron/Tauri bloat.
   <img src="docs/icon.png" width="128" height="128" alt="Good Night icon">
 </p>
 

@@ -4,3 +4,4 @@ target/
 .DS_Store
 windows/src-tauri/gen/
 macos/Core/
+.clack-out/
