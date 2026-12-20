@@ -46,7 +46,7 @@ JS
 python3 - <<'PY'
 import json, pathlib, struct, zlib
 manifest = json.loads(pathlib.Path('manifest.json').read_bytes())
-assert manifest['app']['version'] == '0.6.3' and manifest['app']['bezel'] == '0.4.0'
+assert manifest['app']['version'] == '0.6.4' and manifest['app']['bezel'] == '0.4.1'
 assert set(manifest['capabilities']) == {'native:gamma_status', 'native:gamma_apply', 'native:gamma_reset'}
 r = json.loads(pathlib.Path('result.json').read_bytes())
 n = r['before']['displays']
