@@ -1,0 +1,7 @@
+[package]
+name = "goodnight_core"
+version = "0.5.4"
+
+[lib]
+path = "src/lib.cl"
+crate-type = ["staticlib"]
