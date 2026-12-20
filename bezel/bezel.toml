@@ -1,0 +1,12 @@
+[app]
+name = "Good Night"
+version = "0.5.4"
+
+[window]
+title = "Good Night"
+width = 560
+height = 680
+vibrancy = true
+
+[security]
+capabilities = ["ping"]

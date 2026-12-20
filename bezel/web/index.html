@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good Night</title>
+<style>
+:root {
+  color-scheme: dark;
+  font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #fff5e8;
+  --amber: #ffbd7d;
+  --secondary: #c0b4b0;
+  --edge: #fff0de19;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0; min-height: 100vh; -webkit-user-select: none; user-select: none;
+  background: radial-gradient(ellipse at top left, #643c30aa, transparent 70%), #141116eb;
+  font-variant-numeric: tabular-nums;
+}
+button, input { font: inherit; color: inherit; cursor: pointer; margin: 0 }
+button { border: none; background: none; padding: 0 }
+button:active { transform: scale(.97) }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+header { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(#1d192b, #653b3c 58%, #e58649) }
+#sky { position: absolute; z-index: -1; width: 100%; height: 100%; inset: 0 }
+#orb { transition: fill 1s, opacity 1s }
+#orb.immediate { transition: none }
+#readout { padding: 24px 30px 0 }
+#clock { font-size: 12px; font-weight: 600; letter-spacing: 1.1px; color: #f4d0b1; text-transform: uppercase }
+.temperature { display: flex; align-items: baseline; gap: 5px; margin: 1px 0 0 }
+#value { font-size: 50px; line-height: 1.14; font-weight: 550; letter-spacing: -2px }
+.unit { font-size: 30px; font-weight: 400; color: #ebd6c1 }
+#preset { font-size: 16px; color: var(--amber); margin-left: 9px; font-weight: 500; align-self: center; padding-top: 10px }
+#curve { display: block; width: 100%; height: 145px; cursor: crosshair; touch-action: none; outline-offset: -4px }
+#curve text { font-size: 11px; fill: #e4d2c6 }
+main { padding: 14px 20px 0; max-width: 820px; margin: auto }
+section {
+  padding: 16px 18px; border: 1px solid var(--edge); border-radius: 18px;
+  background: linear-gradient(122deg, #ffdeb611, #ffd8b909), #231e22ad;
+  box-shadow: 0 4px 16px #120b101c, inset 0 1px #ffffff07;
+  -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
+}
+section + section { margin-top: 12px }
+.heading { font-size: 15px; line-height: 20px; font-weight: 600 }
+.detail, footer { color: var(--secondary); font-size: 12px }
+input[type=range] {
+  appearance: none; -webkit-appearance: none; height: 24px; border-radius: 8px;
+  width: 100%; display: block; background: transparent;
+}
+input[type=range]::-webkit-slider-runnable-track { height: 7px; background: var(--track); border-radius: 6px }
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 19px; height: 19px; border-radius: 50%; margin-top: -6px;
+  background: #fff9f3; box-shadow: 0 1px 5px #0008, 0 0 0 1px #3315001a;
+}
+#warmth { margin: 10px 0 12px; --track: linear-gradient(90deg, #daeaff, #ffebbe 24%, #ffc37b 48%, #ff9950 68%, #d45128) }
+#presets { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px }
+#presets button {
+  font-size: 12px; font-weight: 500; height: 53px; border-radius: 10px;
+  border: 1px solid transparent; color: #dfd3cd; background: #ffffff06;
+}
+#presets button::before {
+  content: ''; display: block; width: 13px; height: 13px; border-radius: 50%; margin: 0 auto 6px;
+  background: var(--color); box-shadow: 0 0 10px color-mix(in srgb, var(--color) 35%, transparent);
+}
+#presets button:hover { background: #ffffff10 }
+#presets [aria-pressed=true] { color: #ffcea0; background: #ffac5e18; border-color: #ffb76f70 }
+.brightness { margin-top: 14px; border-top: 1px solid var(--edge); padding-top: 12px }
+.brightness label { display: flex; gap: 8px; align-items: center; font-weight: 500 }
+.brightness svg, #percent { color: var(--amber) }
+#percent { text-align: right; min-width: 39px; font-size: 13px }
+#brightness { --track: linear-gradient(to right, var(--amber) var(--amount), #ffffff21 var(--amount)) }
+#follow { appearance: none; -webkit-appearance: none; width: 42px; padding: 3px; background: #635858; border-radius: 15px }
+#follow::before { content: ''; display: block; width: 18px; height: 18px; border-radius: 50%; background: white; transition: transform .18s }
+#follow:checked { background: var(--amber) }
+#follow:checked::before { transform: translateX(18px); background: #412716 }
+.schedule { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.schedule label { display: block; background: #0e0a0e4d; border: 1px solid var(--edge); padding: 10px 12px; border-radius: 11px }
+.schedule .row { gap: 6px; font-size: 13px; font-weight: 500 }
+.schedule svg { color: var(--amber) }
+input[type=time] { background: transparent; border: none; text-align: right; font-size: 14px; padding: 0; margin-left: auto; min-width: 0 }
+.schedule .detail { margin-top: 5px; display: block }
+#source { margin-top: 11px; min-height: 16px }
+#reset { color: var(--amber); font-size: 12px }
+#error { color: #ffb190 }
+footer { padding: 14px 5px; font-size: 11px }
+#ipc::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); margin: 0 7px 1px 0 }
+#ipc[data-online=true]::before { background: #9acfa7; box-shadow: 0 0 6px #8ae6ab60 }
+@media (max-width: 475px) {
+  main { padding: 10px }
+  section { padding: 12px }
+  #presets { grid-template-columns: repeat(3, 1fr) }
+  .schedule { grid-template-columns: 1fr }
+  #preset { display: none }
+}
+@media (prefers-reduced-motion: reduce) { #orb, #follow::before { transition: none } }
+</style>
+</head>
+<body>
+<header>
+  <svg id="sky" viewBox="0 0 560 242" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow"><stop stop-color="#ffca86" stop-opacity=".55"/><stop offset="1" stop-color="#ffab60" stop-opacity="0"/></radialGradient>
+      <linearGradient id="hills" x2="0" y2="1"><stop stop-color="#38212b"/><stop offset="1" stop-color="#1d181e"/></linearGradient>
+      <mask id="crescent"><circle cx="443" cy="62" r="31" fill="white"/><circle cx="457" cy="50" r="28"/></mask>
+      <path id="star" fill="#ffe4b4" d="M0 -5Q0 0 4 0Q0 0 0 5Q0 0 -4 0Q0 0 0 -5"/>
+    </defs>
+    <circle cx="443" cy="62" r="119" fill="url(#glow)"/>
+    <g id="stars" fill="#ffeac8">
+      <path d="M254 32h2v2h-2zM289 82h1v1h-1zM332 52h2v2h-2zM367 8h1v1h-1zM397 46h1v1h-1zM482 20h2v2h-2zM515 77h1v1h-1zM530 36h1v1h-1zM352 91h2v2h-2zM209 14h1v1h-1z"/>
+      <use href="#star" x="306" y="24"/><use href="#star" x="385" y="71"/><use href="#star" x="463" y="34"/><use href="#star" x="502" y="54"/>
+    </g>
+    <circle id="orb" cx="443" cy="62" r="31" fill="#ffda98"/>
+    <path fill="#763f3966" d="M0 134 70 120 104 124 160 106 209 123 242 120 289 100 315 104 356 91 385 105 453 116 513 95 560 90V242H0Z"/>
+    <path fill="#4d2a32aa" d="M0 114 65 135 108 126 143 130 197 147 276 114 314 122 355 118 394 129 477 91 501 100 560 81V242H0Z"/>
+    <path fill="url(#hills)" d="M0 102Q40 105 104 138T254 154T377 141T476 116L560 99V242H0Z"/>
+  </svg>
+  <div id="readout">
+    <div id="clock"></div>
+    <div class="temperature"><output id="value" for="warmth"></output><span class="unit">K</span><span id="preset"></span></div>
+  </div>
+  <svg id="curve" viewBox="0 0 560 145" preserveAspectRatio="none" tabindex="0" role="slider"
+       aria-label="Preview warmth by time of day" aria-valuemin="0" aria-valuemax="1440">
+    <title>Move across the curve to preview a time. Use arrow keys in 15-minute steps, Escape for now.</title>
+    <defs>
+      <linearGradient id="heat" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="99" y2="10">
+        <stop stop-color="#c9e1fc"/><stop offset=".26" stop-color="#fff0bd"/><stop offset=".68" stop-color="#ffb262"/><stop offset="1" stop-color="#ff794f"/>
+      </linearGradient>
+      <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#ffa65b" stop-opacity=".36"/><stop offset="1" stop-color="#efad70" stop-opacity=".03"/></linearGradient>
+    </defs>
+    <path stroke="#ffefdc26" d="M30 109H530M30 29V109M155 29V109M280 29V109M405 29V109M530 29V109"/>
+    <path id="area" fill="url(#shade)"/>
+    <path id="events" stroke="#fff0d678" stroke-dasharray="3 4"/>
+    <path id="line" fill="none" stroke="url(#heat)" stroke-width="3" stroke-linecap="round"/>
+    <g id="marker">
+      <path id="cursor" stroke="#fff6eb8c"/><circle r="11" fill="#ffdfae40"/><circle r="5" fill="#ffbb77" stroke="#fff8ea" stroke-width="2"/>
+    </g>
+    <g text-anchor="middle"><text x="30" y="130">00:00</text><text x="155" y="130">06:00</text><text x="280" y="130">12:00</text><text x="405" y="130">18:00</text><text x="530" y="130">24:00</text></g>
+  </svg>
+</header>
+<main>
+  <section aria-label="Display preview">
+    <div class="row"><label class="heading" for="warmth">Warmth</label><span id="mode" class="detail"></span></div>
+    <input id="warmth" type="range" min="0" max="1" step="0.001" aria-label="Warmth from 6500 to 1200 Kelvin">
+    <div id="presets" role="group" aria-label="Warmth presets"></div>
+    <div class="row brightness">
+      <label for="brightness"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>Brightness</label>
+      <input id="brightness" type="range" min="0" max="100" step="1"><output id="percent" for="brightness"></output>
+    </div>
+  </section>
+  <section aria-label="Schedule">
+    <div class="row"><label for="follow" class="heading">Follow the Sun</label><input id="follow" type="checkbox" role="switch"></div>
+    <div class="schedule">
+      <label>
+        <span class="row"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20M3 16h18M6 16a6 6 0 0 1 12 0M12 7V1m-3 3 3-3 3 3M3 8l2 2m14 0 2-2"/></svg>Sunrise<input id="sunrise" type="time" aria-label="Sunrise"></span>
+        <span class="detail">Cools over 45 min</span>
+      </label>
+      <label>
+        <span class="row"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20M3 16h18M6 16a6 6 0 0 1 12 0M12 1v6M9 4l3 3 3-3M3 8l2 2m14 0 2-2"/></svg>Sunset<input id="sunset" type="time" aria-label="Sunset"></span>
+        <span class="detail">Warms over 60 min</span>
+      </label>
+    </div>
+    <div id="source" class="row detail"><span id="place"></span><span id="error" role="alert"></span><button id="reset" hidden>Use solar times</button></div>
+  </section>
+  <footer class="row"><span id="ipc" role="status">Connecting to Bezel…</span><span>Display preview only</span></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const presets = [ ['Day', 0], ['Golden', .25], ['Sunset', .45], ['Candle', .68], ['Night', .85], ['Midnight', 1] ];
+const clamp = (x, low = 0, high = 1) => Math.min(high, Math.max(low, x));
+function smoothstep(a, b, x) {
+  const t = clamp((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
+}
+function kelvin(level) { return 6500 * (1200 / 6500) ** clamp(level); }
+function label(level) { return Math.round(kelvin(level) / 50) * 50; }
+function nearest(level) {
+  return presets.reduce((a, b) => Math.abs(b[1] - level) < Math.abs(a[1] - level) ? b : a);
+}
+
+// Match core/src/lib.cl's Krystek white point and highlight knee for the preview swatch.
+function whitePoint(t) {
+  const u = (.860117757 + .000154118254*t + .000000128641212*t*t) / (1 + .000842420235*t + .000000708145163*t*t);
+  const v = (.317398726 + .0000422806245*t + .0000000420481691*t*t) / (1 - .0000289741816*t + .000000161456053*t*t);
+  const d = 2*u - 8*v + 4, x = 3*u/d, y = 2*v/d;
+  const X = x/y, Z = (1-x-y)/y;
+  return [3.2406*X - 1.5372 - .4986*Z, -.9689*X + 1.8758 + .0415*Z, .0557*X - .2040 + 1.057*Z].map(c => Math.max(0, c));
+}
+const white = whitePoint(6500);
+function tint(level, brightness = 1) {
+  const rgb = whitePoint(kelvin(level)).map((c, i) => c / white[i]);
+  const peak = Math.max(...rgb), dim = 1 - .42 * smoothstep(.7, 1, level);
+  return rgb.map((c, i) => Math.max((c / peak) ** (1 / 2.2), i === 2 ? .15 : 0) * dim * brightness);
+}
+function color(level, brightness) {
+  return `rgb(${tint(level, brightness).map(c => Math.round(255 * c)).join(',')})`;
+}
+
+// The standalone web asset has no filesystem grant. Use local reference cities
+// where known, otherwise the engine's UTC-offset estimate (never geolocation).
+const cities = {
+  'America/Argentina/Buenos_Aires': [-34.6, -58.45], 'America/Buenos_Aires': [-34.6, -58.45],
+  'America/New_York': [40 + 42/60 + 51/3600, -(74 + 23/3600)],
+  'America/Chicago': [41.85, -87.65], 'America/Denver': [39.7392, -104.9847],
+  'America/Los_Angeles': [34.0522, -118.2428], 'America/Toronto': [43.65, -79.3833],
+  'America/Vancouver': [49.2667, -123.1167], 'America/Sao_Paulo': [-23.5333, -46.6167],
+  'Europe/London': [51.5083, -.1253], 'Europe/Paris': [48.8667, 2.3333],
+  'Europe/Berlin': [52.5, 13.3667], 'Europe/Madrid': [40.4, -3.6833],
+  'Asia/Tokyo': [35 + 39/60 + 16/3600, 139 + 44/60 + 41/3600],
+  'Asia/Shanghai': [31.2333, 121.4667], 'Asia/Kolkata': [22.5333, 88.3667],
+  'Australia/Sydney': [-33.8667, 151.2167], 'Pacific/Auckland': [-36.8667, 174.7667]
+};
+function solarTimes(now, offset, [lat, lon]) {
+  // Unix seconds in, minutes since local midnight out. Keep fractional minutes
+  // until formatting: rounding early shifts the two smoothstep midpoints.
+  const rad = Math.PI / 180, day = 86400, epoch = 2440587.5;
+  const start = Math.floor((now + offset) / day) * day - offset;
+  const jd = (start + 43200) / day + epoch;
+  const star = Math.round(jd - 2451545 + .0008) - lon / 360;
+  const m = ((357.5291 + .98560028 * star) % 360) * rad;
+  const c = 1.9148 * Math.sin(m) + .02 * Math.sin(2*m) + .0003 * Math.sin(3*m);
+  const lambda = m + (c + 282.9372) * rad;
+  const transit = 2451545 + star + .0053 * Math.sin(m) - .0069 * Math.sin(2*lambda);
+  const dec = Math.asin(Math.sin(lambda) * Math.sin(23.44 * rad));
+  const cosW = (Math.sin(-.833 * rad) - Math.sin(lat*rad) * Math.sin(dec)) / (Math.cos(lat*rad) * Math.cos(dec));
+  if (Math.abs(cosW) > 1) return [420, 1140];
+  const w = Math.acos(cosW) / rad;
+  return [-w, w].map(angle => ((transit + angle / 360 - epoch) * day - start) / 60);
+}
+function nightness(minutes, [rise, set]) {
+  return minutes < (rise + set) / 2
+    ? 1 - smoothstep(rise - 30, rise + 15, minutes)
+    : smoothstep(set - 20, set + 40, minutes);
+}
+function selected(s, night) {
+  return s.follow ? s.day + (s.night - s.day) * night : s.manual;
+}
+function targetKey(s, night) { return !s.follow ? 'manual' : night >= .5 ? 'night' : 'day'; }
+const key = 'goodnight.settings.v1';
+const settings = { follow: true, day: 0, night: .68, manual: .45, brightness: 1, times: null };
+function validTimes(pair) {
+  return Array.isArray(pair) && pair.length === 2 && pair.every(Number.isInteger) &&
+    pair[0] >= 0 && pair[0] < pair[1] && pair[1] < 1440;
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (saved && typeof saved.follow === 'boolean') {
+    settings.follow = saved.follow;
+    for (const k of ['day', 'night', 'manual', 'brightness']) {
+      if (Number.isFinite(saved[k])) settings[k] = clamp(saved[k]);
+    }
+    settings.brightness = Math.max(.3, settings.brightness);
+    if (validTimes(saved.times)) settings.times = saved.times;
+  }
+} catch { /* WebView storage can be unavailable. */ }
+function save() {
+  try { localStorage.setItem(key, JSON.stringify(settings)); }
+  catch { $('error').textContent = 'Changes are temporary'; }
+}
+function formatTime(minutes) {
+  const n = Math.round(minutes);
+  return [Math.floor(n / 60), n % 60].map(t => String(t).padStart(2, '0')).join(':');
+}
+function fieldTime(minutes) { return formatTime((Math.round(minutes) % 1440 + 1440) % 1440); }
+let times, now, level, preview = null;
+function refresh(force = false) {
+  const date = new Date(), offset = -date.getTimezoneOffset() * 60;
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const city = cities[zone];
+  const source = city ? zone.split('/').pop().replaceAll('_', ' ') : 'UTC offset estimate';
+  $('place').textContent = settings.times ? 'Custom schedule' : source;
+  $('reset').hidden = !settings.times;
+  now = date.getHours() * 60 + date.getMinutes() + date.getSeconds() / 60;
+  times = settings.times ?? solarTimes(date.getTime() / 1000, offset, city || [35, offset / 240]);
+  if (force || !document.activeElement.matches('input[type=time]')) {
+    $('sunrise').value = fieldTime(times[0]);
+    $('sunset').value = fieldTime(times[1]);
+    $('error').textContent = '';
+  }
+  const target = selected(settings, nightness(now, times));
+  if (force || Math.abs(target - level) > .0005) level = target;
+  render();
+}
+function edit(value, immediate) {
+  preview = null;
+  // As in gn_set_level, edit one endpoint but show the exact value until refresh.
+  level = settings[targetKey(settings, nightness(now, times))] = clamp(value);
+  save();
+  render(immediate);
+}
+const xAt = m => 30 + 500 * m / 1440;
+const yAt = v => 99 - 89 * v;
+function sample(m) { return selected(settings, nightness(m, times)); }
+function drawCurve() {
+  let path = '';
+  for (let m = 0; m <= 1440; m += 2) {
+    path += `${m ? 'L' : 'M'}${xAt(m).toFixed(2)} ${yAt(sample(m)).toFixed(2)}`;
+  }
+  $('line').setAttribute('d', path);
+  $('area').setAttribute('d', path + 'L530 109H30Z');
+  $('events').setAttribute('d', settings.follow ? times.map(m => `M${xAt(m)} 12V109`).join('') : '');
+}
+function readout(immediate = false) {
+  const minute = preview ?? now;
+  const value = preview === null ? level : sample(minute);
+  const time = preview === null ? fieldTime(Math.floor(now)) : formatTime(preview);
+  $('clock').textContent = `${preview === null ? 'Now' : 'Preview'}  ·  ${time}`;
+  $('value').textContent = label(value).toLocaleString('en-US');
+  $('preset').textContent = nearest(value)[0];
+  $('orb').classList.toggle('immediate', immediate);
+  $('orb').style.fill = color(value, settings.brightness);
+  $('orb').setAttribute('mask', nightness(minute, times) >= .5 ? 'url(#crescent)' : 'none');
+  $('marker').setAttribute('transform', `translate(${xAt(minute)} ${yAt(sample(minute))})`);
+  $('cursor').setAttribute('d', `M0 0V${109 - yAt(sample(minute))}`);
+  $('curve').setAttribute('aria-valuenow', Math.floor(minute));
+  $('curve').setAttribute('aria-valuetext', `${time}, ${label(value)} Kelvin`);
+}
+function render(immediate = false) {
+  $('warmth').value = level;
+  $('warmth').setAttribute('aria-valuetext', `${label(level)} Kelvin`);
+  $('brightness').value = Math.round(100 * settings.brightness);
+  $('percent').textContent = $('brightness').value + '%';
+  $('brightness').style.setProperty('--amount', $('percent').textContent);
+  $('follow').checked = settings.follow;
+  $('mode').textContent = { manual: 'Manual override', day: 'Day setting', night: 'Night setting' }[targetKey(settings, nightness(now, times))];
+  const active = nearest(level);
+  presets.forEach((p, i) => $('presets').children[i].setAttribute('aria-pressed', p === active));
+  drawCurve();
+  readout(immediate);
+}
+for (const [name, value] of presets) {
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.title = `${label(value)} K`;
+  button.style.setProperty('--color', color(value));
+  button.onclick = () => edit(value, false);
+  $('presets').append(button);
+}
+$('warmth').oninput = e => edit(Number(e.target.value), true);
+$('brightness').oninput = e => {
+  settings.brightness = Number(e.target.value) / 100;
+  save();
+  render(true);
+};
+$('follow').onchange = e => {
+  settings.follow = e.target.checked;
+  save();
+  refresh(true);
+};
+function setTimes(pair) {
+  if (pair && !validTimes(pair)) {
+    $('error').textContent = 'Sunrise must precede sunset';
+    return;
+  }
+  settings.times = pair;
+  save();
+  refresh(true);
+}
+$('sunrise').onchange = $('sunset').onchange = () => setTimes(['sunrise', 'sunset'].map(id => $(id).valueAsNumber / 60000));
+$('reset').onclick = () => setTimes(null);
+const curve = $('curve');
+curve.onpointermove = curve.onpointerdown = e => {
+  const box = curve.getBoundingClientRect();
+  preview = Math.round(1440 * clamp(((e.clientX - box.left) / box.width * 560 - 30) / 500));
+  readout(true);
+};
+curve.onpointerleave = curve.onblur = () => { preview = null; readout(); };
+curve.onkeydown = e => {
+  const changes = { ArrowLeft: -15, ArrowRight: 15, ArrowUp: 15, ArrowDown: -15 };
+  if (Object.hasOwn(changes, e.key)) preview = clamp(Math.floor(preview ?? now) + changes[e.key], 0, 1440);
+  else if (e.key === 'Home') preview = 0;
+  else if (e.key === 'End') preview = 1440;
+  else if (e.key === 'Escape') preview = null;
+  else return;
+  e.preventDefault();
+  readout(true);
+};
+window.addEventListener('keydown', e => {
+  if (e.metaKey && /^[1-6]$/.test(e.key)) {
+    e.preventDefault();
+    edit(presets[Number(e.key)-1][1], false);
+  }
+});
+async function ping() {
+  const status = $('ipc');
+  try {
+    const reply = await window.bezel.invoke('ping', {kelvin: label(level)});
+    if (!reply.pong) throw Error('No pong');
+    status.dataset.online = 'true';
+    status.textContent = 'Bezel IPC connected';
+  } catch {
+    status.dataset.online = 'false';
+    status.textContent = 'Bezel IPC unavailable';
+  }
+}
+refresh(true);
+ping();
+setInterval(ping, 30000);
+setInterval(refresh, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { refresh(); ping(); } });
+</script>
+</body>
+</html>
