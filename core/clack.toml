@@ -1,6 +1,6 @@
 [package]
 name = "goodnight_core"
-version = "0.6.4"
+version = "0.6.5"
 
 [lib]
 path = "src/lib.cl"
