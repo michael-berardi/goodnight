@@ -2,16 +2,17 @@
 
 ## Scope
 
-Good Night adjusts display colour lookup tables locally using a shared Rust engine (`core/`) with SwiftUI (macOS) and Tauri (Windows) shells. It requires no account and collects no telemetry. It connects to the network only for the anonymous daily update check and update downloads described in [docs/updates.md](docs/updates.md).
+Good Night changes the display colour tables of the Mac it runs on. It has no account, no telemetry and no network
+access. What can matter for security:
 
-Security-relevant surfaces include:
+- `bezel/native_gamma.c`, the C code that reads and writes the display tables through CoreGraphics.
+- The three commands the window may call: status, apply and reset. Bezel refuses every other one.
+- The settings in the app's local web storage.
 
-- Update feed and signature verification (Sparkle on macOS, Tauri updater on Windows) contacting GitHub Releases.
-- Display gamma/LUT handling and the Windows installer registry setting (`GdiIcmGammaRange`).
-- Local settings storage and global keyboard shortcut registration.
+Security fixes are made for the newest release.
 
 ## Reporting a Vulnerability
 
 Please report security issues privately through GitHub's
 [security advisories](https://github.com/michael-berardi/goodnight/security/advisories/new)
-rather than opening a public issue. Include the version, OS, and reproduction steps.
+rather than opening a public issue. Include the version, macOS version, and reproduction steps.

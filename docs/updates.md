@@ -1,92 +1,18 @@
 <!-- update-contract: v1 -->
 # Updates
 
-Good Night tells you when a newer stable release exists and installs it in one step. Checking
-is on by default; installing automatically is an opt-in and off by default.
+Good Night 0.6 and newer makes no network requests, so it does not tell you about new versions. Look at the
+[Releases](https://github.com/michael-berardi/goodnight/releases) page, or choose **Watch → Custom → Releases** on GitHub
+to get a message. To update, download the disk image, quit Good Night and replace the app in Applications. Your settings
+stay.
 
-## The prompt
+## From 0.5.4 or older
 
-When a check finds a newer release, Good Night shows "Good Night 0.6.0 is available — you have
-0.5.2." with the release notes and three choices:
+0.6 is a new app and only for Macs with Apple silicon. The Windows app, the menu bar item, the global shortcuts and the
+in-app updater are not part of it. For that reason 0.5 does not offer 0.6 as an update: its daily check reads
+`appcast.xml` (macOS) or `latest.json` (Windows) from the newest release, and both name 0.5.4, the last version of that
+line. How its updater works is described in the
+[0.5.4 documentation](https://github.com/michael-berardi/goodnight/blob/v0.5.4/docs/updates.md).
 
-- **Install Update** downloads, verifies and installs it, then starts the new version.
-- **Remind Me Later** hides it until the next daily check.
-- **Skip This Version** hides it until a newer release appears. **Check Now** still shows it.
-
-Below the notes, **Automatically download and install updates in the future** is unchecked
-until you choose it.
-
-On macOS this is Sparkle's standard window. If Good Night runs without a Dock icon (menu bar
-only), a scheduled check never opens a window over your work: the menu bar popover shows
-"Good Night 0.6.0 is available" with **Review**, which opens the prompt. On Windows the prompt
-appears at the top of the Good Night window, and the tray flyout shows the same one-line
-banner.
-
-## Settings › Updates
-
-- **Check for updates automatically**: on by default.
-- **Install updates automatically**: off by default; needs automatic checks.
-- The version on the left and **Check Now** on the right. On Windows, a failed check adds
-  "last check failed" to the version; hover for the cause.
-
-On macOS, **Good Night › Check for Updates…** also checks.
-
-## Checks
-
-One anonymous request to the signed feed on GitHub Releases (`appcast.xml` on macOS,
-`latest.json` on Windows), at most once a day, in the background, starting a minute after
-launch. The feed lists only the latest stable release, and the app also ignores any version
-that is not a plain `x.y.z` newer than the running one. `GOODNIGHT_NO_UPDATE_CHECK=1` or `CI`
-turns background checks off. What is sent and stored: [PRIVACY.md](../PRIVACY.md).
-
-## Automatic installs
-
-With **Install updates automatically** on:
-
-- macOS: Sparkle downloads the update in the background and installs it when Good Night quits.
-- Windows: the update waits until no Good Night window is open and you have been away from
-  keyboard and mouse for 10 minutes. Then the installer replaces the app and starts the new
-  version. Good Night is installed for all users, so Windows asks for administrator approval.
-
-If an automatic install fails, the current version keeps running, the cause is recorded, and
-the prompt appears instead.
-
-## Safety
-
-- macOS: the download must match the EdDSA signature in the appcast (public key in the app's
-  `Info.plist`) and pass code signing and Gatekeeper. Sparkle replaces the app only after
-  that, and keeps the old one if the replacement fails.
-- Windows: the installer must match the minisign signature in `latest.json` (public key in
-  `tauri.conf.json`) before it is run. A mismatch stops the update and nothing changes.
-- Good Night is distributed only as these direct downloads; there is no package-manager install
-  to defer to. Earlier versions stay on the Releases page if you need to go back.
-
-## No debris
-
-- Windows keeps `updates.json` and a background log `updates.log` capped at 256 KB, next to
-  `settings.json`. Turning automatic checks off or uninstalling deletes both. An `updates.json`
-  that no check has rewritten for 30 days is deleted at the next launch.
-- The Windows updater stages the installer in the temp folder and runs it after Good Night
-  quits; a minute after the next launch Good Night deletes that installer and its folder.
-- macOS writes no update files of its own: Sparkle keeps its settings in the app's preferences
-  and its downloads in its own cache, where it deletes anything 10 or more days old each time
-  it downloads or installs another update.
-- No rollback copies are kept on either platform.
-
-Exact paths and lifetimes: [PRIVACY.md](../PRIVACY.md).
-
-## Testing locally
-
-On macOS, `GOODNIGHT_UPDATE_FEED=<url>` points the updater at a test appcast, and
-`"Good Night.app/Contents/MacOS/GoodNight" --update-probe` checks it once without any window.
-It prints the result and exits 0 when up to date, 10 when an update is available, and 1 when the
-check failed. An install from a test feed still needs a valid signature.
-
-Tests (no network beyond a local test server):
-
-```sh
-cargo test --manifest-path core/Cargo.toml
-cargo test --manifest-path windows/src-tauri/Cargo.toml
-node --test windows/ui/tests/updates.test.js
-cd macos && swift test
-```
+To move to 0.6 on a Mac, turn off **Start at login** in the old app, quit it, and replace it with the new one. Settings are
+not carried over.

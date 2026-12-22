@@ -4,17 +4,22 @@ Issues and focused pull requests are welcome.
 
 ## Checks
 
-Run the shared Rust engine tests from the repository root:
-
 ```sh
-cargo test --manifest-path core/Cargo.toml -j4
+clack test core                   # the engine: warmth curve, schedule, settings
+bezel mirror bezel --json         # builds the app and runs a hidden copy that cannot change a display
 ```
 
-See [README.md](README.md#build-from-source) for full macOS (SwiftUI + `cargo-carapace`) and Windows (Tauri) build instructions. Checks run locally; this repository does not use GitHub Actions workflows.
+See [README.md](README.md#build-from-source) for the tools. Checks run locally; this repository has no GitHub Actions.
 
 ## Ground rules
 
-- Keep warmth curve, schedule, and settings logic in `core/` so macOS and Windows stay in step.
-- Do not edit generated bindings (`macos/.../GoodNightEngine.swift`) by hand; regenerate them with `macos/scripts/build-core.sh`.
-- Preserve normal-quit display calibration restoration and safe minimum launch brightness (at least 30%).
-- Do not commit signing keys, notarization credentials, or local build artifacts.
+- `core/` holds the engine with its tests. `bezel/web/index.html` is the window, `bezel/native_gamma.c` writes the display tables.
+- Opening the app must change nothing, and **Reset** must hand the displays back to ColorSync.
+- No network access, no account, no telemetry.
+- Do not commit signing keys, notarization credentials or build output.
+
+## Releases
+
+A release carries the disk image, `SHA256SUMS`, and `appcast.xml` and `latest.json` from
+[v0.5.4](https://github.com/michael-berardi/goodnight/releases/tag/v0.5.4), unchanged: installs of 0.5 and older ask the
+newest release for them once a day.
