@@ -13,8 +13,8 @@
   <a href="https://github.com/michael-berardi/goodnight/releases/latest"><img src="https://img.shields.io/github/v/release/michael-berardi/goodnight?style=flat-square&label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/platform-macOS%2013%2B-555?style=flat-square" alt="macOS 13 or later">
-  <a href="https://github.com/michael-berardi/clack"><img src="https://img.shields.io/badge/built%20with-Clack%200.4.0-111111?style=flat-square" alt="Clack 0.4.0"></a>
-  <a href="https://github.com/michael-berardi/bezel"><img src="https://img.shields.io/badge/built%20with-Bezel%200.4.0-111111?style=flat-square" alt="Bezel 0.4.0"></a>
+  <a href="https://github.com/michael-berardi/clack"><img src="https://img.shields.io/badge/built%20with-Clack%200.5.2-111111?style=flat-square" alt="Clack 0.5.2"></a>
+  <a href="https://github.com/michael-berardi/bezel"><img src="https://img.shields.io/badge/built%20with-Bezel%200.4.5-111111?style=flat-square" alt="Bezel 0.4.5"></a>
 </p>
 
 <p align="center">
@@ -28,9 +28,9 @@
 
 ## Install
 
-**macOS 13 or later, Apple silicon:** download `Good-Night-<version>-macos-arm64.dmg` from the [latest release](https://github.com/michael-berardi/goodnight/releases/latest), open it, and drag Good Night to Applications.
+**macOS 13 or later, Apple silicon:** download `GoodNight-<version>-macos-arm64.dmg` from the [latest release](https://github.com/michael-berardi/goodnight/releases/latest), open it, and drag Good Night to Applications.
 
-The release also carries `SHA256SUMS`; check the download with `shasum -a 256 -c SHA256SUMS`. The app is Developer ID signed but not notarized, so macOS asks you to approve the first launch under **System Settings › Privacy & Security**.
+The release also carries `SHA256SUMS`; check the download with `shasum -a 256 -c SHA256SUMS`. The app is Developer ID signed and notarized by Apple.
 
 Open Good Night, choose **Candle**, then adjust brightness. Turn on **Follow the Sun** to schedule warmth automatically.
 
@@ -62,7 +62,7 @@ If Good Night earns a permanent spot on your Mac, starring the repo helps other 
 
 ## Build from source
 
-Needs [Clack 0.4.0](https://github.com/michael-berardi/clack), [Bezel 0.4.0](https://github.com/michael-berardi/bezel) and the Xcode Command Line Tools. Installing Bezel with `make install` puts its SDK in place; otherwise set `BEZEL_HOME` to a Bezel checkout.
+Needs [Clack 0.5.2](https://github.com/michael-berardi/clack), [Bezel 0.4.5](https://github.com/michael-berardi/bezel) and the Xcode Command Line Tools. Installing Bezel with `make install` puts its SDK in place; otherwise set `BEZEL_HOME` to a Bezel checkout.
 
 ```sh
 clack test core                              # the engine's 13 unit tests

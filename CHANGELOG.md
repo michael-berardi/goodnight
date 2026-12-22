@@ -2,6 +2,18 @@
 
 Changes are recorded in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.6.6] - 2026-12-22
+
+### Fixed
+
+- The download is an app again, Developer ID signed and notarized by Apple, so it opens without a trip to
+  System Settings. The 0.6.5 disk image held a bare, unsigned program.
+
+### Changed
+
+- Rebuilt on Clack 0.5.2. The program no longer contains the folder of the
+  machine it was built on.
+
 ## [0.5.4] - 2026-11-28
 
 ### Fixed
