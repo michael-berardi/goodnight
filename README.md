@@ -87,10 +87,10 @@ The report ends with `"denied_count":1,"effect_denied":true`: the page asked for
 
 ## Why Clack and Bezel
 
-Good Night is a window with two sliders and a schedule, so it should cost about that much. [Bezel](https://github.com/michael-berardi/bezel) builds desktop apps on the system WebView with [Clack](https://github.com/michael-berardi/clack), a small systems language that compiles straight to a native binary. Measured with Clack 0.4.0 and Bezel 0.4.0 on an Apple silicon Mac (single runs, so treat them as indicative):
+Good Night is a window with two sliders and a schedule, so it should cost about that much. [Bezel](https://github.com/michael-berardi/bezel) builds desktop apps on the system WebView with [Clack](https://github.com/michael-berardi/clack), a small systems language that compiles straight to a native binary. Measured with Clack 0.5.2 and Bezel 0.4.5 on an Apple silicon Mac:
 
-- **One small executable.** The release build is 317 KiB with the page embedded, and the download is a 1.6 MB disk image. There is no bundled browser engine.
-- **Fast builds.** `bezel build --release` takes about 1.6 s, and the build leaves no `target/` directory in the checkout.
+- **One small executable.** The program is 334 KiB with the page embedded, and the download is a 1.6 MB disk image. There is no bundled browser engine.
+- **Fast builds.** `bezel build --release` takes a few seconds, and the build leaves no `target/` directory in the checkout.
 - **Capabilities are declared, not assumed.** `bezel.toml` grants three display commands and nothing else; anything not listed is refused.
 - **A safe twin for testing.** `bezel mirror` and `--mirror` let you, or an agent, render and screenshot the real app while it is unable to change a display.
 - **Contracts beside the code.** The engine in `core/` states its ranges on the functions that compute them. `clack verify core` reports `15 proved, 29 runtime checked, 15 unproved`: what the compiler cannot prove keeps its runtime check.
