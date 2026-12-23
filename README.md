@@ -39,7 +39,7 @@ Some displays may ignore color changes from any app.
 
 ## Build from source
 
-You need [Clack](https://github.com/michael-berardi/clack) 0.6.0, [Bezel](https://github.com/michael-berardi/bezel) 0.4.8 and Apple's Command Line Tools. Install Bezel with `make install`, so that its build files are in place.
+You need [Clack](https://github.com/michael-berardi/clack) 0.6.2, [Bezel](https://github.com/michael-berardi/bezel) 0.4.9 and Apple's Command Line Tools. Install Bezel with `make install`, so that its build files are in place.
 
 ```sh
 git clone https://github.com/michael-berardi/goodnight.git
