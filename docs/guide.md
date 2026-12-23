@@ -20,7 +20,7 @@ Releases through 0.5.4 were separate macOS and Windows apps over a shared engine
 
 ## Build from source
 
-Needs [Clack 0.5.3](https://github.com/michael-berardi/clack), [Bezel 0.4.6](https://github.com/michael-berardi/bezel) and the Xcode Command Line Tools. Installing Bezel with `make install` puts its SDK in place; otherwise set `BEZEL_HOME` to a Bezel checkout.
+Needs [Clack 0.6.0](https://github.com/michael-berardi/clack), [Bezel 0.4.8](https://github.com/michael-berardi/bezel) and the Xcode Command Line Tools. Installing Bezel with `make install` puts its SDK in place; otherwise set `BEZEL_HOME` to a Bezel checkout.
 
 ```sh
 clack test core                              # the engine's 13 unit tests

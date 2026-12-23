@@ -2,6 +2,12 @@
 
 Changes are recorded in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.6.8] - 2026-12-23
+
+### Changed
+
+- Rebuilt on Clack 0.6.0 and Bezel 0.4.8. The window opens at once.
+
 ## [0.6.7] - 2026-12-22
 
 ### Changed
