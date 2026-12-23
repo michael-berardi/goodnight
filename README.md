@@ -10,6 +10,8 @@ Good Night warms your Mac's screen around sunset and lets you dim it for the nig
   <img src="docs/images/screenshot.png" alt="The Good Night window, with warmth, brightness and Follow the Sun" width="420">
 </p>
 
+A bright, bluish screen is unpleasant late in the evening. Good Night changes it slowly, over an hour, so you hardly notice, and brings your normal colors back around sunrise. It works out sunset from your time zone, so it never asks where you are, and it never goes online. The download is under 2 MB.
+
 ## Install
 
 You need macOS 13 or newer on Apple silicon. Download the disk image from the [latest release](https://github.com/michael-berardi/goodnight/releases/latest), open it and drag Good Night to Applications. The app is signed and checked by Apple.
@@ -22,11 +24,11 @@ Open Good Night and press **Apply**. **Follow the Sun** is already on, so the sc
 
 - **Warmth.** Pick one of six settings, from daylight to a deep amber.
 - **Brightness.** Dim the screen down to 20%.
-- **Follow the Sun.** The screen warms over an hour around sunset and cools again around sunrise. You can set your own times.
+- **Follow the Sun.** The change happens by itself every day, or at times you set.
 - **Preview.** A timeline shows how the screen will look at any hour before you apply it.
 - **Reset.** One button gives your display its normal colors back.
 
-Good Night works out sunset from your time zone, so it never asks where you are. Some displays may ignore color changes from any app.
+Some displays may ignore color changes from any app.
 
 ## Privacy
 
