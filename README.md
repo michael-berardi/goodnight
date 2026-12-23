@@ -13,8 +13,8 @@
   <a href="https://github.com/michael-berardi/goodnight/releases/latest"><img src="https://img.shields.io/github/v/release/michael-berardi/goodnight?style=flat-square&label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/platform-macOS%2013%2B-555?style=flat-square" alt="macOS 13 or later">
-  <a href="https://github.com/michael-berardi/clack"><img src="https://img.shields.io/badge/built%20with-Clack%200.5.2-111111?style=flat-square" alt="Clack 0.5.2"></a>
-  <a href="https://github.com/michael-berardi/bezel"><img src="https://img.shields.io/badge/built%20with-Bezel%200.4.5-111111?style=flat-square" alt="Bezel 0.4.5"></a>
+  <a href="https://github.com/michael-berardi/clack"><img src="https://img.shields.io/badge/built%20with-Clack%200.5.3-111111?style=flat-square" alt="Clack 0.5.3"></a>
+  <a href="https://github.com/michael-berardi/bezel"><img src="https://img.shields.io/badge/built%20with-Bezel%200.4.6-111111?style=flat-square" alt="Bezel 0.4.6"></a>
 </p>
 
 <p align="center">
@@ -62,7 +62,7 @@ If Good Night earns a permanent spot on your Mac, starring the repo helps other 
 
 ## Build from source
 
-Needs [Clack 0.5.2](https://github.com/michael-berardi/clack), [Bezel 0.4.5](https://github.com/michael-berardi/bezel) and the Xcode Command Line Tools. Installing Bezel with `make install` puts its SDK in place; otherwise set `BEZEL_HOME` to a Bezel checkout.
+Needs [Clack 0.5.3](https://github.com/michael-berardi/clack), [Bezel 0.4.6](https://github.com/michael-berardi/bezel) and the Xcode Command Line Tools. Installing Bezel with `make install` puts its SDK in place; otherwise set `BEZEL_HOME` to a Bezel checkout.
 
 ```sh
 clack test core                              # the engine's 13 unit tests
@@ -87,7 +87,7 @@ The report ends with `"denied_count":1,"effect_denied":true`: the page asked for
 
 ## Why Clack and Bezel
 
-Good Night is a window with two sliders and a schedule, so it should cost about that much. [Bezel](https://github.com/michael-berardi/bezel) builds desktop apps on the system WebView with [Clack](https://github.com/michael-berardi/clack), a small systems language that compiles straight to a native binary. Measured with Clack 0.5.2 and Bezel 0.4.5 on an Apple silicon Mac:
+Good Night is a window with two sliders and a schedule, so it should cost about that much. [Bezel](https://github.com/michael-berardi/bezel) builds desktop apps on the system WebView with [Clack](https://github.com/michael-berardi/clack), a small systems language that compiles straight to a native binary. Measured with Clack 0.5.3 and Bezel 0.4.6 on an Apple silicon Mac:
 
 - **One small executable.** The program is 334 KiB with the page embedded, and the download is a 1.6 MB disk image. There is no bundled browser engine.
 - **Fast builds.** `bezel build --release` takes a few seconds, and the build leaves no `target/` directory in the checkout.
