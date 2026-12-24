@@ -2,6 +2,12 @@
 
 Changes are recorded in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] - 2026-12-24
+
+### Added
+
+- Tells you when there is a new version: a line in the window links to the release. It asks GitHub at most once a day; turn it off in the app menu. Rebuilt on Bezel 0.5.0.
+
 ## [0.6.9] - 2026-12-23
 
 ### Changed

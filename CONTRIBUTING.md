@@ -15,7 +15,7 @@ See [README.md](README.md#build-from-source) for the tools. Checks run locally; 
 
 - `core/` holds the engine with its tests. `bezel/web/index.html` is the window, `bezel/native_gamma.c` writes the display tables.
 - Opening the app must change nothing, and **Reset** must hand the displays back to ColorSync.
-- No network access, no account, no telemetry.
+- No account, no telemetry, and no network access beyond Bezel's update notice. The page has none.
 - `docs/icon-1024.png` is the source of the app icon, `docs/mark.svg` the logo.
 - Do not commit signing keys, notarization credentials or build output.
 

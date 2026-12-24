@@ -10,7 +10,7 @@ Good Night warms your Mac's screen around sunset and lets you dim it for the nig
   <img src="docs/images/screenshot.png" alt="The Good Night window, with warmth, brightness and Follow the Sun" width="420">
 </p>
 
-A bright, bluish screen is unpleasant late in the evening. Good Night changes it slowly, over an hour, so you hardly notice, and brings your normal colors back around sunrise. It works out sunset from your time zone, so it never asks where you are, and it never goes online. The download is under 2 MB.
+A bright, bluish screen is unpleasant late in the evening. Good Night changes it slowly, over an hour, so you hardly notice, and brings your normal colors back around sunrise. It works out sunset from your time zone, so it never asks where you are. The download is under 2 MB.
 
 ## Install
 
@@ -32,14 +32,14 @@ Some displays may ignore color changes from any app.
 
 ## Privacy
 
-- No account, no telemetry and no network requests at all.
+- No account and no telemetry. The only network request is a check for a new version, at most once a day, which you can turn off.
 - The app can read, change and reset your display colors. It cannot open your files or your clipboard.
-- It does not check for new versions. Look at the [releases page](https://github.com/michael-berardi/goodnight/releases) now and then.
+- When there is a new version, a line in the window links to it. [Updates](docs/updates.md)
 - [PRIVACY.md](PRIVACY.md) has the details.
 
 ## Build from source
 
-You need [Clack](https://github.com/michael-berardi/clack) 0.6.2, [Bezel](https://github.com/michael-berardi/bezel) 0.4.9 and Apple's Command Line Tools. Install Bezel with `make install`, so that its build files are in place.
+You need [Clack](https://github.com/michael-berardi/clack) 0.6.2, [Bezel](https://github.com/michael-berardi/bezel) 0.5.0 and Apple's Command Line Tools. Install Bezel with `make install`, so that its build files are in place.
 
 ```sh
 git clone https://github.com/michael-berardi/goodnight.git

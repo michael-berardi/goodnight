@@ -2,8 +2,8 @@
 
 ## Scope
 
-Good Night changes the display colour tables of the Mac it runs on. It has no account, no telemetry and no network
-access. What can matter for security:
+Good Night changes the display colour tables of the Mac it runs on. It has no account and no telemetry, and its window has no
+network access; the only request is the daily [check for a new version](PRIVACY.md#new-versions). What can matter for security:
 
 - `bezel/native_gamma.c`, the C code that reads and writes the display tables through CoreGraphics.
 - The three commands the window may call: status, apply and reset. Bezel refuses every other one.

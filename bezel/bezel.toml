@@ -1,6 +1,6 @@
 [app]
 name = "Good Night"
-version = "0.6.9"
+version = "0.7.0"
 
 [window]
 title = "Good Night"
@@ -14,3 +14,6 @@ capabilities = ["native:gamma_status", "native:gamma_apply", "native:gamma_reset
 [native]
 c_sources = ["native_gamma.c"]
 macos_frameworks = ["CoreGraphics"]
+
+[updates]
+repo = "michael-berardi/goodnight"

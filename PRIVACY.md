@@ -1,12 +1,12 @@
 # Privacy
 
-Good Night collects nothing. It has no account, no telemetry, no analytics, no crash reporting and no ads, and it makes
-no network requests at all.
+Good Night collects nothing. It has no account, no telemetry, no analytics, no crash reporting and no ads. Its only
+network request is the [check for a new version](#new-versions).
 
 ## What it can touch
 
 The app is granted three things, all for the display colour tables: read their status, apply settings, and reset them.
-It has no access to files, the clipboard or the network. Solar times come from your time zone's reference city, never
+Its window has no access to files, the clipboard or the network. Solar times come from your time zone's reference city, never
 from your location.
 
 ## What is stored
@@ -17,11 +17,23 @@ storage, in the folder macOS gives its web view:
 - `~/Library/WebKit/com.paretocybernetics.goodnight`
 - `~/Library/Caches/com.paretocybernetics.goodnight`
 
-To delete everything, press **Reset**, quit Good Night, drag it to the Trash and delete these two folders.
+To delete everything, press **Reset**, quit Good Night, drag it to the Trash and delete these two folders, and the two
+named under [New versions](#new-versions).
 
 ## New versions
 
-The app does not look for them. They are on the [Releases](https://github.com/michael-berardi/goodnight/releases) page.
+At most once a day, a moment after its window opens, Good Night asks GitHub for its latest release:
+
+```text
+https://api.github.com/repos/michael-berardi/goodnight/releases/latest
+```
+
+It is one anonymous request with the User-Agent `bezel-update-check` and no version, identifier or machine data; as with
+any web request, GitHub sees your IP address. The window's page has no network access. Turn it off with **Check for
+Updates Automatically** in the Good Night menu, or with `GOOD_NIGHT_NO_UPDATE_CHECK=1`.
+
+Two small files, readable only by your account: `~/Library/Caches/good-night/update.json` (when it last asked, what it
+found, what you skipped) and, while the check is off, `~/Library/Application Support/good-night/updates-off`.
 
 ## Version 0.5.4 and older
 
