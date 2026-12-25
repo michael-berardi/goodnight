@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # From any directory: core/tests/clack_parity.sh
-# Needs Clack, Cargo (including the Rust crate's git dependencies), and a C11 compiler.
+# Needs Clack and a C11 compiler.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 clack=${CLACK:-"$HOME/.local/bin/clack"}
@@ -9,11 +9,9 @@ trap 'rm -rf "$work"' EXIT
 header=/tmp/goodnight_core.h
 archive=/tmp/libgoodnight_core.a
 
-# Use empty build directories, not a user's warm CAS or Cargo target/. Measure
-# allocated KiB after the release build, excluding toolchains and source caches.
-# Both builds include their respective runtimes and embedded time-zone data.
+# Use an empty build directory, not a user's warm cache. Measure allocated KiB
+# after the release build.
 export CLACK_CACHE_DIR="$work/cas"
-export CARGO_TARGET_DIR="$work/target"
 report() {
     local name=$1 lib=$2
     shift 2
@@ -29,56 +27,7 @@ report Clack "$archive" "$CLACK_CACHE_DIR" "$archive" "$header"
 rt=$(find "$CLACK_CACHE_DIR" -name clack_rt.h -print -quit)
 test -n "$rt"
 
-# Use the original Rust crate via an absolute source path. Keep the extra
-# reference test, lockfile and every Cargo build artifact outside the checkout.
-awk -v src="$PWD/src/lib.rs" '{ print } /^\[lib\]$/ { print "path = \"" src "\"" }' Cargo.toml >"$work/Cargo.toml"
-mkdir "$work/tests"
-cat >"$work/tests/reference.rs" <<'RS'
-use goodnight_core::{sun, warmth, Settings};
-use std::{fs::File, io::Write};
-
-#[test]
-fn write_reference() {
-    let mut out = File::create(std::env::var("REFERENCE").unwrap()).unwrap();
-    for level in [0.0, 0.125, 0.25, 0.45, 0.68, 0.7, 0.85, 0.9375, 1.0] {
-        let [r, g, b] = warmth::gains(level);
-        let [tr, tg, tb] = warmth::tint(level);
-        let ramp = warmth::ramp(level, 0.73, [&[0.15], &[0.5], &[0.9]]);
-        writeln!(out, "W {level} {} {} {} {r} {g} {b} {tr} {tg} {tb} {} {} {} {}",
-            warmth::kelvin(level), warmth::kelvin_label(level), warmth::dim(level),
-            ramp[0][0], ramp[1][0], ramp[2][0], warmth::nearest(level).level).unwrap();
-    }
-    let settings = Settings::default();
-    for (zone, offset, now) in [
-        ("America/New_York", -14400, 1718992800.),
-        ("Europe/London", 0, 1734782400.),
-        ("Asia/Kolkata", 19800, 1704096000.),
-        ("Australia/Sydney", 39600, 1734782400.),
-        ("Arctic/Longyearbyen", 7200, 1718992800.),
-        ("Unknown/Zone", -12600, -3601.),
-    ] {
-        let p = sun::place(zone, offset);
-        let (rise, set) = sun::events(&p, now, offset);
-        for t in [now, rise - 450., rise + 60., set - 600., set + 600., set + 3000.] {
-            let (r, s) = sun::events(&p, t, offset);
-            let n = sun::nightness(&p, t, offset);
-            let (warms, next) = sun::next_change(&p, t, offset);
-            let level = settings.day_level + (settings.night_level - settings.day_level) * n;
-            writeln!(out, "S {zone} {offset} {t} {} {} {r} {s} {n} {} {next} {level}",
-                p.lat, p.lon, warms as u8).unwrap();
-        }
-    }
-}
-RS
-# Resolve/fetch sources outside the timer, then compile only the staticlib.
-manifest="$work/Cargo.toml"
-cargo fetch --offline --quiet --manifest-path "$manifest" 2>/dev/null || cargo fetch --manifest-path "$manifest"
-TIMEFORMAT='Rust release build: %3R seconds'
-time cargo rustc --quiet --locked --manifest-path "$manifest" --release --lib --crate-type staticlib
-report Rust "$CARGO_TARGET_DIR/release/libgoodnight_core.a" "$CARGO_TARGET_DIR"
-export REFERENCE="$work/reference.txt"
-cargo test --quiet --locked --manifest-path "$manifest" --lib --test reference
-
+# tests/reference.txt holds the answers of the Rust program this replaced, for the same 45 cases.
 cat >"$work/parity.c" <<'C'
 #include "goodnight_core.h"
 #include <assert.h>
@@ -92,7 +41,7 @@ static ClackString str(char *s) { return (ClackString){s, strlen(s), 0}; }
 static int row;
 static void check(const char *field, double actual, double expected, double tolerance) {
     if (!(fabs(actual - expected) <= tolerance)) {
-        fprintf(stderr, "row %d %s: Clack %.17g, Rust %.17g\n", row, field, actual, expected);
+        fprintf(stderr, "row %d %s: got %.17g, expected %.17g\n", row, field, actual, expected);
         exit(1);
     }
 }
@@ -149,4 +98,4 @@ int main(void) {
 }
 C
 "${CC:-cc}" -std=c11 -Wall -Wextra -I/tmp -I"$(dirname "$rt")" "$work/parity.c" "$archive" -lm -o "$work/parity"
-"$work/parity" <"$REFERENCE"
+"$work/parity" <tests/reference.txt
