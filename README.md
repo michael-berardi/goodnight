@@ -1,45 +1,54 @@
 # Good Night
 
-<img src="docs/icon.png" width="96" height="96" alt="Good Night icon">
+Warmer, dimmer evenings on your Mac, timed to sunset without ever asking where you are.
 
-Good Night warms your Mac's screen around sunset and lets you dim it for the night. It is small and free.
+**Your screen warms gradually over an hour at sunset and cools over 45 minutes at sunrise. Under 2 MB.**
 
-[Website](https://paretocybernetics.com/projects/goodnight/) · [Download](https://github.com/michael-berardi/goodnight/releases/latest) · [Guide](docs/guide.md) · [Changelog](CHANGELOG.md)
+[Website](https://paretocybernetics.com/projects/goodnight/) · [Guide](docs/guide.md) · [Releases](https://github.com/michael-berardi/goodnight/releases) · [Changelog](CHANGELOG.md)
 
 <p align="center">
   <img src="docs/images/screenshot.png" alt="The Good Night window, with warmth, brightness and Follow the Sun" width="420">
 </p>
 
-A bright, bluish screen is unpleasant late in the evening. Good Night changes it slowly, over an hour, so you hardly notice, and brings your normal colors back around sunrise. It works out sunset from your time zone, so it never asks where you are. The download is under 2 MB.
+## Why Good Night
+
+- **No location permission.** Solar times come from your time zone's reference city.
+- **A change you barely notice.** Colors warm over an hour around sunset and cool over 45 minutes around sunrise.
+- **See it first.** A timeline shows the warmth at any time of day before you apply it.
+- **One way back.** Reset hands your displays back to their normal color profile.
+- **Display colors only.** Good Night can only read, adjust, and reset display color profiles — it cannot access your files or clipboard.
 
 ## Install
 
-You need macOS 13 or newer on Apple silicon. Download the disk image from the [latest release](https://github.com/michael-berardi/goodnight/releases/latest), open it and drag Good Night to Applications. The app is signed and checked by Apple.
+You need macOS 13 or newer on Apple silicon. Download the disk image from the [latest release](https://github.com/michael-berardi/goodnight/releases/latest), open it and drag Good Night to Applications. The app is signed and notarized by Apple.
 
 ## First use
 
-Open Good Night and press **Apply**. **Follow the Sun** is already on, so the screen warms up by itself each evening. If you prefer one fixed color, turn it off, choose **Candle** and move the brightness slider until it looks right.
+Open Good Night and press **Apply**. Nothing changes until you do. **Follow the Sun** is already on, so your screen warms each evening. For one fixed color, turn it off, choose **Candle** and set the brightness slider.
 
-## What it does
+## What you can do
 
-- **Warmth.** Pick one of six settings, from daylight to a deep amber.
-- **Brightness.** Dim the screen down to 20%.
-- **Follow the Sun.** The change happens by itself every day, or at times you set.
-- **Preview.** A timeline shows how the screen will look at any hour before you apply it.
-- **Reset.** One button gives your display its normal colors back.
+- Pick one of six warmth presets, from daylight (6,500 K) to Midnight (1,900 K).
+- Dim your displays down to 20%.
+- Follow the sun automatically, or set your own sunrise and sunset times.
+- Press ⌘1 to ⌘6 to switch presets while the app is focused.
 
-Some displays may ignore color changes from any app.
+The [guide](docs/guide.md) explains how the color tables work.
+
+## Compatibility and limitations
+
+Good Night 0.6 and later is for Apple silicon Macs; it has no Windows build, menu bar item or global shortcuts. Dimming is done in software. Whether a color change is honoured depends on your display and its driver.
 
 ## Privacy
 
-- No account and no telemetry. The only network request is a check for a new version, at most once a day, which you can turn off.
-- The app can read, change and reset your display colors. It cannot open your files or your clipboard.
-- When there is a new version, a line in the window links to it. [Updates](docs/updates.md)
+- No account and no telemetry. The only network request is a daily-at-most version check, which you can turn off.
+- The window has no access to files, the clipboard or the network.
+- A new version appears as a link in the window. [Updates](docs/updates.md)
 - [PRIVACY.md](PRIVACY.md) has the details.
 
 ## Build from source
 
-You need [Clack](https://github.com/michael-berardi/clack) 0.10.0, [Bezel](https://github.com/michael-berardi/bezel) 0.7.1 and Apple's Command Line Tools. Install Bezel with `make install`, so that its build files are in place.
+You need [Clack](https://github.com/michael-berardi/clack) 0.10.0, [Bezel](https://github.com/michael-berardi/bezel) 0.7.1 and Apple's Command Line Tools. Install Bezel with `make install` first.
 
 ```sh
 git clone https://github.com/michael-berardi/goodnight.git
@@ -48,7 +57,7 @@ bezel build --release -o GoodNight bezel
 ./GoodNight
 ```
 
-The [guide](docs/guide.md) explains how the app works and how to test it without changing your screen. See also [Contributing](CONTRIBUTING.md).
+See [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md).
 
 ## License
 
