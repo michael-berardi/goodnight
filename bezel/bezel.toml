@@ -1,6 +1,6 @@
 [app]
 name = "Good Night"
-version = "0.7.2"
+version = "0.7.3"
 
 [window]
 title = "Good Night"
