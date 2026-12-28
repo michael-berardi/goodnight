@@ -2,6 +2,12 @@
 
 Changes are recorded in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.7.6] - 2026-12-28
+
+### Changed
+
+- Rebuilt on Bezel 0.7.7 and Clack 0.10.9. The app works as before.
+
 ## [0.7.5] - 2026-12-28
 
 ### Changed
