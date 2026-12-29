@@ -48,7 +48,7 @@ Good Night 0.6 and later is for Apple silicon Macs; it has no Windows build, men
 
 ## Build from source
 
-You need [Clack](https://github.com/michael-berardi/clack) 0.10.12, [Bezel](https://github.com/michael-berardi/bezel) 0.7.12 and Apple's Command Line Tools. Install Bezel with `make install` first.
+You need [Clack](https://github.com/michael-berardi/clack) 0.10.12, [Bezel](https://github.com/michael-berardi/bezel) 0.7.13 and Apple's Command Line Tools. Install Bezel with `make install` first.
 
 ```sh
 git clone https://github.com/michael-berardi/goodnight.git
